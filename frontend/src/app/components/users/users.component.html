@@ -1,0 +1,39 @@
+<div class="card">
+  <h2>Create User</h2>
+  <div *ngIf="message" class="alert" [class.alert-error]="messageType==='error'" [class.alert-success]="messageType==='success'">
+    {{ message }}
+  </div>
+  <div class="form-row">
+    <input [(ngModel)]="name" placeholder="Full Name" />
+    <input [(ngModel)]="email" placeholder="Email" type="email" />
+    <input [(ngModel)]="phone" placeholder="Phone" />
+    <button class="btn-primary" (click)="createUser()">Add User</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>All Users</h2>
+  <table *ngIf="users.length; else noUsers">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.id }}</td>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.phone || '-' }}</td>
+        <td>{{ u.created_at }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #noUsers>
+    <div class="empty">No users yet. Create one above.</div>
+  </ng-template>
+</div>

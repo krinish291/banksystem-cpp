@@ -1,0 +1,55 @@
+<div class="card">
+  <h2>Credit / Debit</h2>
+  <div *ngIf="message" class="alert" [class.alert-error]="messageType==='error'" [class.alert-success]="messageType==='success'">
+    {{ message }}
+  </div>
+  <div class="form-row">
+    <select [(ngModel)]="selectedUserId" (ngModelChange)="onUserChange()">
+      <option [ngValue]="null">-- Select User --</option>
+      <option *ngFor="let u of users" [ngValue]="u.id">{{ u.name }}</option>
+    </select>
+    <select [(ngModel)]="selectedAccountId" (ngModelChange)="onAccountChange()">
+      <option [ngValue]="null">-- Select Account --</option>
+      <option *ngFor="let a of accounts" [ngValue]="a.id">{{ a.account_number }} (Bal: {{ a.balance }})</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <input [(ngModel)]="amount" type="number" placeholder="Amount" min="0.01" step="0.01" />
+    <input [(ngModel)]="description" placeholder="Description" />
+    <button class="btn-success" (click)="transact('credit')">Credit</button>
+    <button class="btn-danger" (click)="transact('debit')">Debit</button>
+  </div>
+</div>
+
+<div class="card" *ngIf="selectedAccountId">
+  <h2>Transaction History</h2>
+  <table *ngIf="transactions.length; else noTxn">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Balance After</th>
+        <th>Description</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of transactions">
+        <td>{{ t.id }}</td>
+        <td>
+          <span class="badge" [ngClass]="'badge-' + t.type">
+            {{ t.type }}
+          </span>
+        </td>
+        <td>{{ t.amount }}</td>
+        <td>{{ t.balance_after }}</td>
+        <td>{{ t.description || '-' }}</td>
+        <td>{{ t.created_at }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #noTxn>
+    <div class="empty">No transactions yet.</div>
+  </ng-template>
+</div>

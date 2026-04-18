@@ -1,0 +1,48 @@
+<div class="card">
+  <h2>Manage Accounts</h2>
+  <div *ngIf="message" class="alert" [class.alert-error]="messageType==='error'" [class.alert-success]="messageType==='success'">
+    {{ message }}
+  </div>
+  <div class="form-row">
+    <select [(ngModel)]="selectedUserId" (ngModelChange)="onUserChange()">
+      <option [ngValue]="null">-- Select User --</option>
+      <option *ngFor="let u of users" [ngValue]="u.id">{{ u.name }} ({{ u.email }})</option>
+    </select>
+    <button class="btn-primary" (click)="openAccount()">Open New Account</button>
+  </div>
+</div>
+
+<div class="card" *ngIf="selectedUserId">
+  <h2>Accounts</h2>
+  <table *ngIf="accounts.length; else noAccounts">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Account #</th>
+        <th>Balance</th>
+        <th>Status</th>
+        <th>Opened</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of accounts">
+        <td>{{ a.id }}</td>
+        <td>{{ a.account_number }}</td>
+        <td>{{ a.balance }}</td>
+        <td>
+          <span class="badge" [class.badge-active]="a.status==='active'" [class.badge-closed]="a.status==='closed'">
+            {{ a.status }}
+          </span>
+        </td>
+        <td>{{ a.created_at }}</td>
+        <td>
+          <button *ngIf="a.status==='active'" class="btn-danger" (click)="closeAccount(+a.id)">Close</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #noAccounts>
+    <div class="empty">No accounts for this user.</div>
+  </ng-template>
+</div>

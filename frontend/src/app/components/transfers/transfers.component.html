@@ -1,0 +1,25 @@
+<div class="card">
+  <h2>Inter-Account Transfer</h2>
+  <div *ngIf="message" class="alert" [class.alert-error]="messageType==='error'" [class.alert-success]="messageType==='success'">
+    {{ message }}
+  </div>
+  <div class="form-row">
+    <select [(ngModel)]="fromAccountId">
+      <option [ngValue]="null">-- From Account --</option>
+      <option *ngFor="let a of accounts" [ngValue]="+a.id">
+        {{ a.account_number }} — {{ a.user_name }} (Bal: {{ a.balance }})
+      </option>
+    </select>
+    <select [(ngModel)]="toAccountId">
+      <option [ngValue]="null">-- To Account --</option>
+      <option *ngFor="let a of toAccounts" [ngValue]="+a.id">
+        {{ a.account_number }} — {{ a.user_name }} (Bal: {{ a.balance }})
+      </option>
+    </select>
+  </div>
+  <div class="form-row">
+    <input [(ngModel)]="amount" type="number" placeholder="Amount" min="0.01" step="0.01" />
+    <input [(ngModel)]="description" placeholder="Description (optional)" />
+    <button class="btn-primary" (click)="transfer()">Transfer</button>
+  </div>
+</div>
